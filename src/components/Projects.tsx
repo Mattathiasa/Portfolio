@@ -145,16 +145,7 @@ export const Projects = () => {
                 {String(index + 1).padStart(2, '0')} · {project.techStack.slice(0, 3).join(' · ')}
               </p>
               <h3>{project.title}</h3>
-              <p className="max-w-[60ch] text-foreground/70">
-                {project.longDescription || project.description}
-              </p>
-
-              {project.challenges && (
-                <div className="border-l-2 border-accent bg-accent/5 py-3 pl-4 pr-3">
-                  <p className="mono-label mb-1.5 !text-accent">{c('workHardPartLabel')}</p>
-                  <p className="text-sm leading-relaxed text-foreground/70">{project.challenges}</p>
-                </div>
-              )}
+              <p className="max-w-[60ch] text-foreground/70">{project.description}</p>
 
               {project.tags?.length > 0 && (
                 <ul className="flex flex-wrap gap-2">
