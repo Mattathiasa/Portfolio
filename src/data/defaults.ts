@@ -262,7 +262,7 @@ export const DEFAULT_CONTENT = {
   navResume: 'Résumé',
   navHire: 'Hire me',
   heroHeadline: 'I build software that *ships* — end to end.',
-  heroCtaPrimary: 'Selected work',
+  heroCtaPrimary: 'Projects',
   heroCtaSecondary: 'Résumé',
   heroTimezone: 'GMT+3',
   workHeading: 'Selected work',

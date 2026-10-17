@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getContactData } from '@/lib/firestore';
 import { isFirebaseConfigured } from '@/lib/firebase';
@@ -81,12 +82,12 @@ export const Hero = () => {
               <span className="text-foreground">{c('heroTitle')}</span> — {c('heroDescription')}
             </p>
             <div className="flex shrink-0 flex-wrap items-center gap-3">
-              <a
-                href="#work"
+              <Link
+                to="/projects"
                 className="inline-flex items-center rounded-full bg-foreground px-6 py-3 font-mono text-xs uppercase tracking-[0.06em] text-background transition-colors hover:bg-accent hover:text-accent-foreground"
               >
                 {c('heroCtaPrimary')}
-              </a>
+              </Link>
               <a
                 href={c('cvUrl')}
                 className="inline-flex items-center rounded-full border border-foreground/25 px-6 py-3 font-mono text-xs uppercase tracking-[0.06em] text-foreground transition-colors hover:border-accent hover:text-accent"
