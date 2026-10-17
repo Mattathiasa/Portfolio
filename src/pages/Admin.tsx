@@ -728,6 +728,28 @@ function ProjectFormDialog({
               />
             </label>
 
+            {/* Rating — shown as 5 stars on the card */}
+            <div className="space-y-1.5">
+              <Label>Rating <span className="text-muted-foreground font-normal">(stars shown on the card)</span></Label>
+              <div className="flex items-center gap-1">
+                {[1, 2, 3, 4, 5].map(n => (
+                  <button
+                    key={n}
+                    type="button"
+                    aria-label={`Rate ${n} star${n > 1 ? 's' : ''}`}
+                    onClick={() => set('rating', n)}
+                    className="p-0.5"
+                  >
+                    <Star
+                      className={`w-5 h-5 ${
+                        n <= (form.rating ?? 5) ? 'text-amber-400 fill-amber-400' : 'text-muted-foreground'
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* ── 2. Links ── */}
             <Separator className="bg-border/50" />
             <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Links</p>

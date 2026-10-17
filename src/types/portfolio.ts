@@ -51,6 +51,7 @@ export interface Project {
   category: string[];
   status?: string;        // lifecycle status shown as a badge on the card (e.g. 'Live', 'In Development')
   featured?: boolean;     // pinned as the hero project at the top of the projects page
+  rating?: number;        // 1-5 star rating shown on the card (undefined = treated as 5)
   github: string;
   demo: string;
   demoNote?: string;      // e.g. "Guest demo: demo@example.com / demo123" or "demo on request"

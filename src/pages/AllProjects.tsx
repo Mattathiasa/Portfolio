@@ -10,6 +10,7 @@ import { useWarmLinks } from '@/hooks/useWarmLinks';
 import { TECH_CATEGORIES, getTechCategory } from '@/data/tech';
 import { Navigation } from '@/components/Navigation';
 import TechIcon from '@/components/TechIcon';
+import { StarRating } from '@/components/StarRating';
 import { Footer } from '@/components/Footer';
 import { SmoothScrollProvider } from '@/providers/SmoothScrollProvider';
 import { gsap, useGSAP } from '@/lib/gsap';
@@ -145,6 +146,7 @@ function ProjectCard({
           {String(index + 1).padStart(2, '0')}
           {categories.length > 0 && <> · {categories.join(' · ')}</>}
         </p>
+        <StarRating rating={project.rating} />
         <h2 className="!text-[clamp(28px,3.2vw,44px)]">{project.title}</h2>
 
         {project.description && (
@@ -314,6 +316,7 @@ function FeaturedHero({ project, c }: { project: Project; c: Content }) {
 
       <div className="flex flex-col gap-5 pt-6">
         <p className="mono-label">Featured · {String(project.order + 1).padStart(2, '0')}</p>
+        <StarRating rating={project.rating} />
         <h2 className="!text-[clamp(36px,5vw,64px)]">{project.title}</h2>
 
         {project.description && (
