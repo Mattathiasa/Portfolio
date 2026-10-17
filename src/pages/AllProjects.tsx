@@ -10,10 +10,12 @@ import { useWarmLinks } from '@/hooks/useWarmLinks';
 import { TECH_CATEGORIES, getTechCategory } from '@/data/tech';
 import { Navigation } from '@/components/Navigation';
 import TechIcon from '@/components/TechIcon';
-import { StarRating } from '@/components/StarRating';
+import { StarRating, TopRatedBadge } from '@/components/StarRating';
 import { Footer } from '@/components/Footer';
 import { SmoothScrollProvider } from '@/providers/SmoothScrollProvider';
 import { gsap, useGSAP } from '@/lib/gsap';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import { Maximize2 } from 'lucide-react';
 
 type Content = ReturnType<typeof useContent>['c'];
 
@@ -45,6 +47,7 @@ function ProjectCard({
 }) {
   const media = useMemo(() => toProjectMedia(project), [project]);
   const [active, setActive] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const main = media[active] ?? media[0];
   const categories = project.category ?? [];
   const articleRef = useRef<HTMLElement>(null);
@@ -79,38 +82,48 @@ function ProjectCard({
       className="grid gap-8 border-t hairline py-[clamp(40px,7vh,72px)] lg:grid-cols-[minmax(min(100%,420px),1fr)_1fr] lg:gap-14"
     >
       {/* Image gallery */}
-      <div className="flex flex-col gap-3 self-start">
-        <a
-          href={project.demo || project.github || '#'}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group relative block overflow-hidden rounded-md border hairline"
-          aria-label={project.title}
-        >
-          <div className={`aspect-[16/10] w-full ${main?.fit === 'contain' ? 'bg-secondary' : ''}`}>
-            <img
-              src={main?.url ?? project.image}
-              alt={project.title}
-              loading="lazy"
-              decoding="async"
-              className={`h-full w-full ${fitClass(main)} transition-transform duration-700 ease-out group-hover:scale-[1.04]`}
-            />
-          </div>
-          {categories[0] && (
-            <span className="absolute left-3 top-3 rounded-full border border-accent/40 bg-background/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-accent backdrop-blur-sm">
-              {categories[0]}
-            </span>
-          )}
-          {project.status && (
-            <span
-              className={`absolute right-3 top-3 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.06em] backdrop-blur-sm ${
-                STATUS_STYLES[project.status] ?? STATUS_FALLBACK
-              }`}
-            >
-              {project.status}
-            </span>
-          )}
-        </a>
+      <div className="group flex flex-col gap-3 self-start">
+        <div className="relative">
+          <a
+            href={project.demo || project.github || '#'}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group relative block overflow-hidden rounded-md border hairline"
+            aria-label={project.title}
+          >
+            <div className={`aspect-[16/10] w-full ${main?.fit === 'contain' ? 'bg-secondary' : ''}`}>
+              <img
+                src={main?.url ?? project.image}
+                alt={project.title}
+                loading="lazy"
+                decoding="async"
+                className={`h-full w-full ${fitClass(main)} transition-transform duration-700 ease-out group-hover:scale-[1.04]`}
+              />
+            </div>
+            {categories[0] && (
+              <span className="absolute left-3 top-3 rounded-full border border-accent/40 bg-background/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-accent backdrop-blur-sm">
+                {categories[0]}
+              </span>
+            )}
+            {project.status && (
+              <span
+                className={`absolute right-3 top-3 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.06em] backdrop-blur-sm ${
+                  STATUS_STYLES[project.status] ?? STATUS_FALLBACK
+                }`}
+              >
+                {project.status}
+              </span>
+            )}
+          </a>
+          <button
+            type="button"
+            onClick={() => setLightboxOpen(true)}
+            aria-label={`View full-size image of ${project.title}`}
+            className="absolute bottom-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-foreground/20 bg-background/70 text-foreground/70 backdrop-blur-sm transition-colors hover:border-accent hover:text-accent"
+          >
+            <Maximize2 className="h-3.5 w-3.5" />
+          </button>
+        </div>
 
         {/* Thumbnails — only when there is more than one image */}
         {media.length > 1 && (
@@ -138,7 +151,49 @@ function ProjectCard({
             ))}
           </ul>
         )}
+
+        {/* Tech stack — hover reveal, full list stays in the expand panel below */}
+        {project.techStack?.length > 0 && (
+          <div className="flex flex-wrap gap-1.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            {project.techStack.slice(0, 6).map((tech) => (
+              <TechIcon key={tech} tech={tech} />
+            ))}
+          </div>
+        )}
       </div>
+
+      {/* Lightbox — full-size image + gallery nav, independent of the demo/github link above */}
+      <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
+        <DialogContent className="max-w-[95vw] border-none bg-transparent p-0 shadow-none">
+          <DialogTitle className="sr-only">{project.title}</DialogTitle>
+          <div className="flex flex-col items-center gap-3">
+            <img
+              src={main?.url ?? project.image}
+              alt={project.title}
+              className="max-h-[80vh] w-auto max-w-full rounded-md object-contain"
+            />
+            {media.length > 1 && (
+              <ul className="flex flex-wrap justify-center gap-2">
+                {media.map((m, i) => (
+                  <li key={m.url + i}>
+                    <button
+                      type="button"
+                      onClick={() => setActive(i)}
+                      aria-label={`View image ${i + 1} of ${project.title}`}
+                      aria-pressed={i === active}
+                      className={`h-12 w-16 overflow-hidden rounded border transition-colors ${
+                        i === active ? 'border-accent' : 'border-foreground/15 hover:border-foreground/40'
+                      }`}
+                    >
+                      <img src={m.url} alt="" className={`h-full w-full ${fitClass(m)}`} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Full detail */}
       <div className="flex flex-col gap-5">
@@ -146,7 +201,10 @@ function ProjectCard({
           {String(index + 1).padStart(2, '0')}
           {categories.length > 0 && <> · {categories.join(' · ')}</>}
         </p>
-        <StarRating rating={project.rating} />
+        <div className="flex items-center gap-2">
+          <StarRating rating={project.rating} />
+          <TopRatedBadge rating={project.rating} />
+        </div>
         <h2 className="!text-[clamp(28px,3.2vw,44px)]">{project.title}</h2>
 
         {project.description && (
@@ -279,44 +337,69 @@ function FeaturedHero({ project, c }: { project: Project; c: Content }) {
   const media = useMemo(() => toProjectMedia(project), [project]);
   const cover = media[0];
   const categories = project.category ?? [];
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   return (
     <article data-reveal className="border-t hairline pb-[clamp(56px,10vh,96px)]">
-      <a
-        href={project.demo || project.github || '#'}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group relative block overflow-hidden rounded-md border hairline"
-        aria-label={project.title}
-      >
-        <div className={`aspect-[21/9] w-full ${cover?.fit === 'contain' ? 'bg-secondary' : ''}`}>
+      <div className="relative">
+        <a
+          href={project.demo || project.github || '#'}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group relative block overflow-hidden rounded-md border hairline"
+          aria-label={project.title}
+        >
+          <div className={`aspect-[21/9] w-full ${cover?.fit === 'contain' ? 'bg-secondary' : ''}`}>
+            <img
+              src={cover?.url ?? project.image}
+              alt={project.title}
+              loading="eager"
+              decoding="async"
+              className={`h-full w-full ${fitClass(cover)} transition-transform duration-700 ease-out group-hover:scale-[1.03]`}
+            />
+          </div>
+          {categories[0] && (
+            <span className="absolute left-3 top-3 rounded-full border border-accent/40 bg-background/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-accent backdrop-blur-sm">
+              {categories[0]}
+            </span>
+          )}
+          {project.status && (
+            <span
+              className={`absolute right-3 top-3 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.06em] backdrop-blur-sm ${
+                STATUS_STYLES[project.status] ?? STATUS_FALLBACK
+              }`}
+            >
+              {project.status}
+            </span>
+          )}
+        </a>
+        <button
+          type="button"
+          onClick={() => setLightboxOpen(true)}
+          aria-label={`View full-size image of ${project.title}`}
+          className="absolute bottom-3 right-3 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-foreground/20 bg-background/70 text-foreground/70 backdrop-blur-sm transition-colors hover:border-accent hover:text-accent"
+        >
+          <Maximize2 className="h-3.5 w-3.5" />
+        </button>
+      </div>
+
+      <Dialog open={lightboxOpen} onOpenChange={setLightboxOpen}>
+        <DialogContent className="max-w-[95vw] border-none bg-transparent p-0 shadow-none">
+          <DialogTitle className="sr-only">{project.title}</DialogTitle>
           <img
             src={cover?.url ?? project.image}
             alt={project.title}
-            loading="eager"
-            decoding="async"
-            className={`h-full w-full ${fitClass(cover)} transition-transform duration-700 ease-out group-hover:scale-[1.03]`}
+            className="mx-auto max-h-[80vh] w-auto max-w-full rounded-md object-contain"
           />
-        </div>
-        {categories[0] && (
-          <span className="absolute left-3 top-3 rounded-full border border-accent/40 bg-background/70 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-accent backdrop-blur-sm">
-            {categories[0]}
-          </span>
-        )}
-        {project.status && (
-          <span
-            className={`absolute right-3 top-3 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.06em] backdrop-blur-sm ${
-              STATUS_STYLES[project.status] ?? STATUS_FALLBACK
-            }`}
-          >
-            {project.status}
-          </span>
-        )}
-      </a>
+        </DialogContent>
+      </Dialog>
 
       <div className="flex flex-col gap-5 pt-6">
         <p className="mono-label">Featured · {String(project.order + 1).padStart(2, '0')}</p>
-        <StarRating rating={project.rating} />
+        <div className="flex items-center gap-2">
+          <StarRating rating={project.rating} />
+          <TopRatedBadge rating={project.rating} />
+        </div>
         <h2 className="!text-[clamp(36px,5vw,64px)]">{project.title}</h2>
 
         {project.description && (
@@ -371,6 +454,7 @@ const AllProjects = () => {
   const { c } = useContent();
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState<'order' | 'rating'>('order');
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -463,24 +547,40 @@ const AllProjects = () => {
     return counts;
   }, [projects]);
 
+  // filtered, minus the featured/pinned project (it renders as the hero above).
+  const nonFeatured = useMemo(
+    () =>
+      filtered.filter((p) => {
+        const key = p.id ?? p.title;
+        return featuredKey === null || key !== featuredKey;
+      }),
+    [filtered, featuredKey]
+  );
+
   // Filtered projects grouped by primary category (category[0]), in first-seen
   // order — same ordering logic as the categories memo above. When a category
   // filter is active this naturally collapses to just the matching group(s).
-  // The featured/pinned project is excluded — it renders as the hero above.
   const grouped = useMemo(() => {
-    const visible = filtered.filter((p) => {
-      const key = p.id ?? p.title;
-      return featuredKey === null || key !== featuredKey;
-    });
     const map = new Map<string, Project[]>();
-    for (const p of visible) {
+    for (const p of nonFeatured) {
       const key = p.category?.[0] ?? 'Uncategorized';
       const bucket = map.get(key);
       if (bucket) bucket.push(p);
       else map.set(key, [p]);
     }
     return [...map].map(([category, groupProjects]) => ({ category, projects: groupProjects }));
-  }, [filtered, featuredKey]);
+  }, [nonFeatured]);
+
+  // Flat, ungrouped ranking by star rating (unset = 5), highest first — used
+  // instead of `grouped` when sortBy === 'rating'. Ties keep manual `order`
+  // as a stable, deterministic tiebreak.
+  const rankedByRating = useMemo(
+    () =>
+      nonFeatured
+        .slice()
+        .sort((a, b) => (b.rating ?? 5) - (a.rating ?? 5) || a.order - b.order),
+    [nonFeatured]
+  );
 
   useWarmLinks(mainRef, filtered);
 
@@ -513,7 +613,7 @@ const AllProjects = () => {
     },
     // Re-run on data load and on filter changes so freshly-shown cards get
     // fresh scroll-triggers (otherwise revealed-once cards stay invisible).
-    { scope: mainRef, dependencies: [projects.length, activeCategory], revertOnUpdate: true }
+    { scope: mainRef, dependencies: [projects.length, activeCategory, sortBy], revertOnUpdate: true }
   );
 
   return (
@@ -560,9 +660,9 @@ const AllProjects = () => {
               </div>
             )}
 
-            {/* Real-time search */}
-            <div data-reveal className="mt-4">
-              <div className="relative flex items-center">
+            {/* Real-time search + sort */}
+            <div data-reveal className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="relative flex flex-1 items-center">
                 <input
                   type="text"
                   value={searchQuery}
@@ -582,6 +682,15 @@ const AllProjects = () => {
                   </button>
                 )}
               </div>
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as 'order' | 'rating')}
+                aria-label="Sort projects"
+                className="rounded-md border hairline bg-card/60 px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-foreground/70 outline-none transition-colors focus:border-accent/50"
+              >
+                <option value="order">Sort: Order</option>
+                <option value="rating">Sort: Top rated</option>
+              </select>
             </div>
           </section>
 
@@ -608,39 +717,59 @@ const AllProjects = () => {
                     </p>
                   </div>
                 )}
-                <div className="flex flex-col gap-[clamp(56px,10vh,96px)]">
-                  {grouped.map((group) => (
-                    <div key={group.category} className="flex flex-col">
-                      {/* Group heading: category name + zero-padded count, hairline rule */}
-                      <div
-                        data-reveal
-                        className="flex items-end justify-between gap-6 border-b hairline pb-4"
-                      >
-                        <h2 className="!text-[clamp(24px,2.6vw,36px)]">{group.category}</h2>
-                        <span className="mono-label shrink-0 pb-1">
-                          {String(group.projects.length).padStart(2, '0')} projects
-                        </span>
-                      </div>
+                {sortBy === 'rating' ? (
+                  // Flat ranked list — grouping by category alongside a star-rating
+                  // sort would make category headings appear in an arbitrary order.
+                  <div className="flex flex-col [&>article:first-child]:border-t-0">
+                    {rankedByRating.map((project, index) => (
+                      <ProjectCard
+                        key={project.id ?? project.title}
+                        project={project}
+                        index={index}
+                        c={c}
+                        expanded={expandedId === (project.id ?? project.title)}
+                        onToggleExpand={() => {
+                          const key = project.id ?? project.title;
+                          setExpandedId((prev) => (prev === key ? null : key));
+                        }}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="flex flex-col gap-[clamp(56px,10vh,96px)]">
+                    {grouped.map((group) => (
+                      <div key={group.category} className="flex flex-col">
+                        {/* Group heading: category name + zero-padded count, hairline rule */}
+                        <div
+                          data-reveal
+                          className="flex items-end justify-between gap-6 border-b hairline pb-4"
+                        >
+                          <h2 className="!text-[clamp(24px,2.6vw,36px)]">{group.category}</h2>
+                          <span className="mono-label shrink-0 pb-1">
+                            {String(group.projects.length).padStart(2, '0')} projects
+                          </span>
+                        </div>
 
-                      {/* The heading's rule replaces the first card's top border */}
-                      <div className="flex flex-col [&>article:first-child]:border-t-0">
-                        {group.projects.map((project, index) => (
-                          <ProjectCard
-                            key={project.id ?? project.title}
-                            project={project}
-                            index={index}
-                            c={c}
-                            expanded={expandedId === (project.id ?? project.title)}
-                            onToggleExpand={() => {
-                              const key = project.id ?? project.title;
-                              setExpandedId((prev) => (prev === key ? null : key));
-                            }}
-                          />
-                        ))}
+                        {/* The heading's rule replaces the first card's top border */}
+                        <div className="flex flex-col [&>article:first-child]:border-t-0">
+                          {group.projects.map((project, index) => (
+                            <ProjectCard
+                              key={project.id ?? project.title}
+                              project={project}
+                              index={index}
+                              c={c}
+                              expanded={expandedId === (project.id ?? project.title)}
+                              onToggleExpand={() => {
+                                const key = project.id ?? project.title;
+                                setExpandedId((prev) => (prev === key ? null : key));
+                              }}
+                            />
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                )}
               </>
             )}
           </section>

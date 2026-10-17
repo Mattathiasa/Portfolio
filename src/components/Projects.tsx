@@ -8,7 +8,7 @@ import { toProjectMedia } from '@/types/portfolio';
 import type { Project } from '@/types/portfolio';
 import { useContent } from '@/hooks/useContent';
 import { useWarmLinks } from '@/hooks/useWarmLinks';
-import { StarRating } from '@/components/StarRating';
+import { StarRating, TopRatedBadge } from '@/components/StarRating';
 import { gsap, useGSAP } from '@/lib/gsap';
 
 // The admin marks the first media entry as the cover and sets its fit
@@ -145,7 +145,10 @@ export const Projects = () => {
               <p className="mono-label">
                 {String(index + 1).padStart(2, '0')} · {project.techStack.slice(0, 3).join(' · ')}
               </p>
-              <StarRating rating={project.rating} />
+              <div className="flex items-center gap-2">
+                <StarRating rating={project.rating} />
+                <TopRatedBadge rating={project.rating} />
+              </div>
               <h3>{project.title}</h3>
               <p className="max-w-[60ch] text-foreground/70">{project.description}</p>
 

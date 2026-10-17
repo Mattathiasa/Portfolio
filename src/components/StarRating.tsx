@@ -17,3 +17,14 @@ export const StarRating = ({ rating }: { rating?: number }) => {
     </div>
   );
 };
+
+// Pill shown next to the stars on 5-star projects (including unrated ones,
+// since unset defaults to 5 — becomes selective as other ratings are dialed down).
+export const TopRatedBadge = ({ rating }: { rating?: number }) => {
+  if ((rating ?? 5) !== 5) return null;
+  return (
+    <span className="rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-accent">
+      Top rated
+    </span>
+  );
+};
