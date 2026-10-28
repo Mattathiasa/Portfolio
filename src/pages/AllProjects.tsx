@@ -11,6 +11,7 @@ import { TECH_CATEGORIES, getTechCategory } from '@/data/tech';
 import { Navigation } from '@/components/Navigation';
 import TechIcon from '@/components/TechIcon';
 import { StarRating, TopRatedBadge } from '@/components/StarRating';
+import { LiveLink } from '@/components/LiveLink';
 import { Footer } from '@/components/Footer';
 import { SmoothScrollProvider } from '@/providers/SmoothScrollProvider';
 import { gsap, useGSAP } from '@/lib/gsap';
@@ -84,12 +85,10 @@ function ProjectCard({
       {/* Image gallery */}
       <div className="group flex flex-col gap-3 self-start">
         <div className="relative">
-          <a
-            href={project.demo || project.github || '#'}
-            target="_blank"
-            rel="noopener noreferrer"
+          <LiveLink
+            href={project.demo}
             className="group relative block overflow-hidden rounded-md border hairline"
-            aria-label={project.title}
+            label={project.title}
           >
             <div className={`aspect-[16/10] w-full ${main?.fit === 'contain' ? 'bg-secondary' : ''}`}>
               <img
@@ -114,7 +113,7 @@ function ProjectCard({
                 {project.status}
               </span>
             )}
-          </a>
+          </LiveLink>
           <button
             type="button"
             onClick={() => setLightboxOpen(true)}
@@ -205,7 +204,11 @@ function ProjectCard({
           <StarRating rating={project.rating} />
           <TopRatedBadge rating={project.rating} />
         </div>
-        <h2 className="!text-[clamp(28px,3.2vw,44px)]">{project.title}</h2>
+        <h2 className="!text-[clamp(28px,3.2vw,44px)]">
+          <LiveLink href={project.demo} inline className="transition-colors hover:text-accent">
+            {project.title}
+          </LiveLink>
+        </h2>
 
         {project.description && (
           <p className="max-w-[62ch] text-[17px] text-foreground/80">{project.description}</p>
@@ -342,12 +345,10 @@ function FeaturedHero({ project, c }: { project: Project; c: Content }) {
   return (
     <article data-reveal className="border-t hairline pb-[clamp(56px,10vh,96px)]">
       <div className="relative">
-        <a
-          href={project.demo || project.github || '#'}
-          target="_blank"
-          rel="noopener noreferrer"
+        <LiveLink
+          href={project.demo}
           className="group relative block overflow-hidden rounded-md border hairline"
-          aria-label={project.title}
+          label={project.title}
         >
           <div className={`aspect-[21/9] w-full ${cover?.fit === 'contain' ? 'bg-secondary' : ''}`}>
             <img
@@ -372,7 +373,7 @@ function FeaturedHero({ project, c }: { project: Project; c: Content }) {
               {project.status}
             </span>
           )}
-        </a>
+        </LiveLink>
         <button
           type="button"
           onClick={() => setLightboxOpen(true)}
@@ -400,7 +401,11 @@ function FeaturedHero({ project, c }: { project: Project; c: Content }) {
           <StarRating rating={project.rating} />
           <TopRatedBadge rating={project.rating} />
         </div>
-        <h2 className="!text-[clamp(36px,5vw,64px)]">{project.title}</h2>
+        <h2 className="!text-[clamp(36px,5vw,64px)]">
+          <LiveLink href={project.demo} inline className="transition-colors hover:text-accent">
+            {project.title}
+          </LiveLink>
+        </h2>
 
         {project.description && (
           <p className="max-w-[62ch] text-[17px] text-foreground/80">{project.description}</p>

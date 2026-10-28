@@ -9,6 +9,7 @@ import type { Project } from '@/types/portfolio';
 import { useContent } from '@/hooks/useContent';
 import { useWarmLinks } from '@/hooks/useWarmLinks';
 import { StarRating, TopRatedBadge } from '@/components/StarRating';
+import { LiveLink } from '@/components/LiveLink';
 import { gsap, useGSAP } from '@/lib/gsap';
 
 // The admin marks the first media entry as the cover and sets its fit
@@ -117,12 +118,10 @@ export const Projects = () => {
             className="grid gap-8 border-t hairline py-[clamp(36px,6vh,64px)] lg:grid-cols-[minmax(min(100%,380px),1fr)_1fr] lg:gap-14"
           >
             {/* Cover image */}
-            <a
-              href={project.demo || project.github || '#'}
-              target="_blank"
-              rel="noopener noreferrer"
+            <LiveLink
+              href={project.demo}
               className="group relative block self-start overflow-hidden rounded-md border hairline"
-              aria-label={project.title}
+              label={project.title}
             >
               <div className={`aspect-[16/10] w-full ${coverContain ? 'bg-secondary' : ''}`}>
                 <img
@@ -138,7 +137,7 @@ export const Projects = () => {
                   {project.category[0]}
                 </span>
               )}
-            </a>
+            </LiveLink>
 
             {/* Meta / copy */}
             <div className="flex flex-col gap-5">
@@ -149,7 +148,11 @@ export const Projects = () => {
                 <StarRating rating={project.rating} />
                 <TopRatedBadge rating={project.rating} />
               </div>
-              <h3>{project.title}</h3>
+              <h3>
+                <LiveLink href={project.demo} inline className="transition-colors hover:text-accent">
+                  {project.title}
+                </LiveLink>
+              </h3>
               <p className="max-w-[60ch] text-foreground/70">{project.description}</p>
 
               {project.tags?.length > 0 && (
