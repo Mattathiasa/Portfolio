@@ -34,6 +34,7 @@ import {
   Download, BookOpen, Users, Mail, Sparkles, ListChecks, MessageSquarePlus, KanbanSquare, BookOpenText,
   ImagePlus, Star, Check, Monitor, Smartphone, AppWindow, Crop,
   GripVertical, ArrowUp, ArrowDown, LayoutGrid, List, CalendarDays,
+  Trophy, Music, Calculator,
 } from 'lucide-react';
 import * as fb from '@/lib/firestore';
 import type { Project, Skill, PortfolioContent, AboutStat, CVData, CVExperience, CVProject, CVEducation, CVLanguage, BlogPost, ProjectDev, DevItem, ProjectImage, ImageDevice, Testimonial, Certification } from '@/types/portfolio';
@@ -45,6 +46,10 @@ import TechStackPicker from '@/components/TechStackPicker';
 import { TestimonialsTab, CertificationsTab } from '@/components/admin/ContentSectionsTab';
 import { SiteCopyTab, AiChatTab } from '@/components/admin/SiteCopyTab';
 import { UrlInput } from '@/components/admin/UrlInput';
+import { ProjectRankTab } from '@/components/admin/ProjectRankTab';
+import { BeyondCodeTab } from '@/components/admin/BeyondCodeTab';
+import { PricingTab } from '@/components/admin/PricingTab';
+import { StarRating } from '@/components/StarRating';
 import { isValidLink } from '@/lib/utils';
 
 const CATEGORIES = ['Web Apps', 'Mobile', 'Games', 'Content'];
@@ -730,7 +735,7 @@ function ProjectFormDialog({
 
             {/* Rating — shown as 5 stars on the card */}
             <div className="space-y-1.5">
-              <Label>Rating <span className="text-muted-foreground font-normal">(stars shown on the card)</span></Label>
+              <Label>Rating <span className="text-muted-foreground font-normal">(manual override — re-running Rank projects replaces this)</span></Label>
               <div className="flex items-center gap-1">
                 {[1, 2, 3, 4, 5].map(n => (
                   <button
@@ -1047,6 +1052,11 @@ function ProjectsTab() {
                   <div>
                     <h3 className="font-semibold text-foreground">{project.title}</h3>
                     <p className="text-xs text-muted-foreground line-clamp-2 mt-1">{project.description}</p>
+                  </div>
+                  {/* Current rating — set by the Rank projects tab */}
+                  <div className="flex items-center gap-2">
+                    <StarRating rating={project.rating} />
+                    <span className="mono-label !text-[10px]">{project.rating ?? 5}</span>
                   </div>
                   <div className="flex flex-wrap gap-1">
                     {project.category.map(c => (
@@ -2555,13 +2565,16 @@ const TAB_GROUPS: { label: string; tabs: { value: string; icon: React.ComponentT
     label: 'Site',
     tabs: [
       { value: 'projects',       icon: FolderOpen,   label: 'Projects' },
+      { value: 'rank',           icon: Trophy,       label: 'Rank projects' },
       { value: 'content',        icon: FileText,     label: 'Hero & About' },
       { value: 'about',          icon: Users,        label: 'About cards' },
       { value: 'skills',         icon: Layers,       label: 'Skills & Tools' },
+      { value: 'beyond',         icon: Music,        label: 'Beyond code' },
       { value: 'certifications', icon: BookOpen,     label: 'Certs & Edu' },
       { value: 'testimonials',   icon: Star,         label: 'Testimonials' },
       { value: 'blog',           icon: BookOpen,     label: 'Blog' },
       { value: 'contact',        icon: Mail,         label: 'Contact' },
+      { value: 'pricing',        icon: Calculator,   label: 'Pricing' },
       { value: 'copy',           icon: ListChecks,   label: 'Site copy' },
       { value: 'chat',           icon: Sparkles,     label: 'AI chat' },
     ],
@@ -2659,11 +2672,14 @@ function AdminDashboard({ onLogout }: { onLogout: () => void }) {
               </div>
 
               <TabsContent value="projects"><ProjectsTab /></TabsContent>
+              <TabsContent value="rank"><ProjectRankTab /></TabsContent>
               <TabsContent value="develop"><DevelopTab /></TabsContent>
               <TabsContent value="skills"><SkillsTab /></TabsContent>
+              <TabsContent value="beyond"><BeyondCodeTab /></TabsContent>
               <TabsContent value="blog"><BlogTab /></TabsContent>
               <TabsContent value="about"><AboutTab /></TabsContent>
               <TabsContent value="contact"><ContactTab /></TabsContent>
+              <TabsContent value="pricing"><PricingTab /></TabsContent>
               <TabsContent value="content"><ContentTab /></TabsContent>
               <TabsContent value="cv"><CVTab /></TabsContent>
               <TabsContent value="scheduler"><SchedulerTab /></TabsContent>

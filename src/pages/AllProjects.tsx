@@ -454,7 +454,9 @@ const AllProjects = () => {
   const { c } = useContent();
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState<'order' | 'rating'>('order');
+  // Default to the ranked view: best projects first (Admin -> Rank projects
+  // writes `order` to match, so both options agree on the sequence).
+  const [sortBy, setSortBy] = useState<'order' | 'rating'>('rating');
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -688,8 +690,8 @@ const AllProjects = () => {
                 aria-label="Sort projects"
                 className="rounded-md border hairline bg-card/60 px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-foreground/70 outline-none transition-colors focus:border-accent/50"
               >
-                <option value="order">Sort: Order</option>
                 <option value="rating">Sort: Top rated</option>
+                <option value="order">Sort: By category</option>
               </select>
             </div>
           </section>

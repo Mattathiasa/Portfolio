@@ -1,4 +1,4 @@
-import type { CVData, AboutHighlight, ContactData, BlogPost, Testimonial, Certification, PortfolioContent } from '@/types/portfolio';
+import type { CVData, AboutHighlight, BeyondSkill, ContactData, BlogPost, Testimonial, Certification, PortfolioContent } from '@/types/portfolio';
 import clashrollerImage from '@/assets/project-clashroller.png';
 import footballFreestyleImage from '@/assets/project-football-freestyle.png';
 import skzpyImage from '@/assets/project-skypy.png';
@@ -220,6 +220,7 @@ INSTRUCTIONS FOR YOU (the AI)
 - If someone asks something you don't have data on, say so honestly and suggest they email mattathiasabraham@gmail.com
 - Never invent projects, companies, or facts not listed above
 - If someone asks about anime or football, feel free to be enthusiastic — Matty would love that
+- IMPORTANT: Whenever someone asks about pricing, budget, cost, or how much something would take — point them to the estimator first: "You can build an indicative estimate in USD and ETB on the **Estimate** page (/estimate) — it takes about a minute." Then add the Get in Touch line below.
 - IMPORTANT: Whenever someone asks about hiring Matty, building a project, working together, pricing, timelines, scope, or availability — always end your reply with: "You can reach him directly using the **Get in Touch** button below 👇" This is critical so visitors can easily contact him.`;
 
 export const DEFAULT_CONTENT = {
@@ -260,6 +261,7 @@ export const DEFAULT_CONTENT = {
   navStack: 'Stack',
   navContact: 'Contact',
   navResume: 'Résumé',
+  navEstimate: 'Estimate',
   navHire: 'Hire me',
   heroHeadline: 'I build software that *ships* — end to end.',
   heroCtaPrimary: 'Projects',
@@ -275,7 +277,10 @@ export const DEFAULT_CONTENT = {
   experienceIndexLabel: '03 — Timeline',
   educationBadge: 'Education',
   skillsIndexLabel: '04 — What I work with',
-  contactIndexLabel: '05 — Contact',
+  beyondHeading: 'Beyond Code',
+  beyondSubtitle: 'What I do when I close the laptop',
+  beyondIndexLabel: '05 — Off the clock',
+  contactIndexLabel: '06 — Contact',
   formHeading: 'Send a message',
   formIntro: 'Lands straight in my inbox. I reply within a day.',
   formName: 'Name',
@@ -288,6 +293,12 @@ export const DEFAULT_CONTENT = {
   elsewhereLabel: 'Elsewhere',
   directLabel: 'Direct',
   footerCredit: 'React · GSAP · Three.js · Firebase',
+  // ── Estimate page ──
+  estimateHeading: 'Project estimate',
+  estimateSubtitle: 'Configure what you need and get an indicative budget in USD and ETB — no email required.',
+  estimateDisclaimer: 'Indicative only. The final quote depends on scope detail, integrations and design complexity — we settle it on a short call.',
+  estimateCta: 'Email me this estimate',
+  contactEstimateLink: 'Not sure about budget? *Build an estimate* →',
   chatTitle: 'Matty’s AI',
   chatSubtitle: 'Ask about his work, projects or skills',
   chatWelcome: 'Hi! I’m Matty’s AI assistant. Ask me anything about his work, projects, or skills!',
@@ -302,6 +313,15 @@ export const DEFAULT_HIGHLIGHTS: AboutHighlight[] = [
   { id: 'h2', icon: 'Database',   title: 'Full-Stack Systems',   description: 'Firebase, Node.js backends paired with React and TypeScript frontends' },
   { id: 'h3', icon: 'Shield',     title: 'Architecture Design',  description: 'Role-based access control, hierarchical permission systems, and scalable data models' },
   { id: 'h4', icon: 'Rocket',     title: 'Real-World Deployment', description: 'Production apps serving hundreds of users, from legacy migration to new builds' },
+];
+
+// Off-the-clock skills shown in the "Beyond Code" section.
+// NOTE: ratings and notes are placeholders — edit them in /admin -> Beyond code.
+export const DEFAULT_BEYOND: BeyondSkill[] = [
+  { id: 'b1', name: 'Piano / Keyboard', icon: 'Piano',      rating: 4,   note: 'Play mostly by ear — film scores, worship sets and whatever is stuck in my head.', years: '6 yrs',  order: 0 },
+  { id: 'b2', name: 'Football',         icon: 'Dribbble',       rating: 4.5, note: 'Freestyle and trick shots, plus weekend futsal. I film the good ones.',             years: '10 yrs', link: 'https://football-freestyle.vercel.app/', order: 1 },
+  { id: 'b3', name: 'Volleyball',       icon: 'Volleyball', rating: 3.5, note: 'Setter. Good hands, average vertical.',                                            years: '4 yrs',  order: 2 },
+  { id: 'b4', name: 'Driving',          icon: 'Car',        rating: 4,   note: 'Comfortable anywhere in Addis traffic, which counts for something.',                years: '3 yrs',  order: 3 },
 ];
 
 export const DEFAULT_CONTACT: ContactData = {

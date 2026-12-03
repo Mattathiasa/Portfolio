@@ -6,6 +6,7 @@ import { getContactData } from '@/lib/firestore';
 import { isFirebaseConfigured } from '@/lib/firebase';
 import { DEFAULT_CONTACT } from '@/data/defaults';
 import { useContent } from '@/hooks/useContent';
+import { Link } from 'react-router-dom';
 import { renderAccent } from '@/lib/accentText';
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
 
@@ -182,6 +183,14 @@ export const Contact = () => {
         <div data-reveal className="self-start rounded-lg border hairline bg-card p-[clamp(20px,3vw,32px)]">
           <h3 className="!text-[26px]">{copy('formHeading')}</h3>
           <p className="mt-1.5 text-sm text-foreground/60">{copy('formIntro')}</p>
+
+          {/* Self-serve budget, for anyone who'd rather see a number first. */}
+          <Link
+            to="/estimate"
+            className="mono-label !text-[11px] mt-4 inline-flex items-center gap-1.5 transition-colors hover:text-accent"
+          >
+            {renderAccent(copy('contactEstimateLink'))}
+          </Link>
 
           <form onSubmit={handleSubmit} className="mt-7 space-y-5">
             <div className="grid gap-5 sm:grid-cols-2">

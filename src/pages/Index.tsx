@@ -5,6 +5,7 @@ import { Projects } from '@/components/Projects';
 import { About } from '@/components/About';
 import { Experience } from '@/components/Experience';
 import { Skills } from '@/components/Skills';
+import { BeyondCode } from '@/components/BeyondCode';
 import { Contact } from '@/components/Contact';
 import { Footer } from '@/components/Footer';
 import { PortfolioChat } from '@/components/PortfolioChat';
@@ -71,6 +72,7 @@ const Index = () => {
           <About />
           <Experience />
           <Skills />
+          <BeyondCode />
           <Contact />
         </main>
         <Footer />

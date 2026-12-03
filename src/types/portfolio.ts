@@ -104,6 +104,7 @@ export interface PortfolioContent {
   navStack?: string;
   navContact?: string;
   navResume?: string;
+  navEstimate?: string;
   navHire?: string;
   // Hero
   heroHeadline?: string;
@@ -122,8 +123,18 @@ export interface PortfolioContent {
   experienceIndexLabel?: string;
   educationBadge?: string;
   skillsIndexLabel?: string;
+  // Beyond Code (off-the-clock skills)
+  beyondHeading?: string;
+  beyondSubtitle?: string;
+  beyondIndexLabel?: string;
   // Contact & form
   contactIndexLabel?: string;
+  // Estimate page
+  estimateHeading?: string;
+  estimateSubtitle?: string;
+  estimateDisclaimer?: string;
+  estimateCta?: string;
+  contactEstimateLink?: string;
   formHeading?: string;
   formIntro?: string;
   formName?: string;
@@ -153,6 +164,19 @@ export interface AboutHighlight {
   icon: string;
   title: string;
   description: string;
+}
+
+// ── Beyond Code (off-the-clock skills) ───────────────────────────────────────
+
+export interface BeyondSkill {
+  id: string;
+  name: string;
+  icon: string;      // lucide icon name from the BeyondCode allow-list
+  rating: number;    // 1-5, half steps allowed
+  note: string;      // one-line description
+  years?: string;    // e.g. '6 yrs'
+  link?: string;     // optional related project / video
+  order: number;
 }
 
 // ── Testimonials ─────────────────────────────────────────────────────────────

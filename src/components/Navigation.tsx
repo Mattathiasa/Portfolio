@@ -49,6 +49,7 @@ export const Navigation = () => {
     { label: c('navExperience'), href: sectionHref('experience') },
     { label: c('navStack'), href: sectionHref('skills') },
     { label: c('navContact'), href: sectionHref('contact') },
+    { label: c('navEstimate'), href: '/estimate' },
   ];
 
   return (
@@ -137,7 +138,7 @@ export const Navigation = () => {
                   onClick={() => setMenuOpen(false)}
                   className="group flex items-baseline gap-4 py-4"
                 >
-                  <span className="mono-label !text-accent/70">06</span>
+                  <span className="mono-label !text-accent/70">07</span>
                   <span className="font-serif text-4xl text-foreground transition-colors group-hover:text-accent">
                     {c('navResume')}
                   </span>

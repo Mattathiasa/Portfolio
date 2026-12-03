@@ -5,7 +5,8 @@ import {
 import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { db, storage } from './firebase';
 import { toExternalUrl } from './utils';
-import type { Project, Skill, PortfolioContent, CVData, AboutHighlight, ContactData, BlogPost, ProjectDev, SchedulerItem, Testimonial, Certification } from '@/types/portfolio';
+import type { PricingConfig } from '@/data/pricing';
+import type { Project, Skill, PortfolioContent, CVData, AboutHighlight, BeyondSkill, ContactData, BlogPost, ProjectDev, SchedulerItem, Testimonial, Certification } from '@/types/portfolio';
 
 // ── Projects ────────────────────────────────────────────────────────────────
 
@@ -93,6 +94,30 @@ export async function getHighlights(): Promise<AboutHighlight[] | null> {
 
 export async function saveHighlights(items: AboutHighlight[]): Promise<void> {
   await setDoc(doc(db, 'content', 'highlights'), { items });
+}
+
+// ── Pricing config (Admin -> Pricing, consumed by /estimate) ─────────────────
+
+export async function getPricing(): Promise<PricingConfig | null> {
+  const snap = await getDoc(doc(db, 'content', 'pricing'));
+  if (snap.exists()) return snap.data() as PricingConfig;
+  return null;
+}
+
+export async function savePricing(cfg: PricingConfig): Promise<void> {
+  await setDoc(doc(db, 'content', 'pricing'), cfg);
+}
+
+// ── Beyond Code (off-the-clock skills) ───────────────────────────────────────
+
+export async function getBeyondSkills(): Promise<BeyondSkill[] | null> {
+  const snap = await getDoc(doc(db, 'content', 'beyond'));
+  if (snap.exists()) return snap.data().items as BeyondSkill[];
+  return null;
+}
+
+export async function saveBeyondSkills(items: BeyondSkill[]): Promise<void> {
+  await setDoc(doc(db, 'content', 'beyond'), { items });
 }
 
 // ── Contact ───────────────────────────────────────────────────────────────────
@@ -242,6 +267,21 @@ export async function updateProjectsOrder(ordered: { id: string; order: number }
   const batch = writeBatch(db);
   ordered.forEach(({ id, order }) => {
     batch.update(doc(db, 'projects', id), { order, updatedAt: serverTimestamp() });
+  });
+  await batch.commit();
+}
+
+// ── Batch ranking write (Admin → Rank projects) ───────────────────────────────
+// Writes `order` and `rating` together on purpose: the ranked order is the only
+// source of truth, so the manual-order view, the top-rated view and the
+// homepage's top-4 slice can never drift apart.
+
+export async function saveProjectRanking(
+  ordered: { id: string; order: number; rating: number }[],
+): Promise<void> {
+  const batch = writeBatch(db);
+  ordered.forEach(({ id, order, rating }) => {
+    batch.update(doc(db, 'projects', id), { order, rating, updatedAt: serverTimestamp() });
   });
   await batch.commit();
 }
