@@ -256,6 +256,7 @@ export const DEFAULT_CONTENT = {
   // ── Site copy (every visible label on the redesigned homepage) ─────────────
   brandLabel: 'mattathias.dev',
   navWork: 'Work',
+  navGames: 'Games',
   navAbout: 'About',
   navExperience: 'Experience',
   navStack: 'Stack',
@@ -293,6 +294,10 @@ export const DEFAULT_CONTENT = {
   elsewhereLabel: 'Elsewhere',
   directLabel: 'Direct',
   footerCredit: 'React · GSAP · Three.js · Firebase',
+  // ── Games pages ──
+  gamesHeading: 'Games I made',
+  gamesSubtitle: 'Pick one, read the rules in a minute, and play.',
+  gamesRatingLabel: 'My own rating',
   // ── Estimate page ──
   estimateHeading: 'Project estimate',
   estimateSubtitle: 'Configure what you need and get an indicative budget in USD and ETB — no email required.',

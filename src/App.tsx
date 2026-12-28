@@ -14,6 +14,8 @@ const Admin = lazy(() => import("./pages/Admin"));
 const DevLog = lazy(() => import("./pages/DevLog"));
 const Resume = lazy(() => import("./pages/Resume"));
 const AllProjects = lazy(() => import("./pages/AllProjects"));
+const Games = lazy(() => import("./pages/Games"));
+const GameDetail = lazy(() => import("./pages/GameDetail"));
 const Estimate = lazy(() => import("./pages/Estimate"));
 
 const queryClient = new QueryClient();
@@ -34,6 +36,8 @@ const App = () => (
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/projects" element={<AllProjects />} />
+              <Route path="/games" element={<Games />} />
+              <Route path="/games/:slug" element={<GameDetail />} />
               <Route path="/admin" element={<Admin />} />
               <Route path="/devlog" element={<DevLog />} />
               <Route path="/resume" element={<Resume />} />
