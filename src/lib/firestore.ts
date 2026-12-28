@@ -15,7 +15,19 @@ export async function getProjects(): Promise<Project[]> {
   const snap = await getDocs(q);
   return snap.docs.map(d => {
     const p = { id: d.id, ...d.data() } as Project;
-    return { ...p, demo: toExternalUrl(p.demo), github: toExternalUrl(p.github) };
+    return {
+      ...p,
+      demo: toExternalUrl(p.demo),
+      github: toExternalUrl(p.github),
+      ...(p.game && {
+        game: {
+          ...p.game,
+          playUrl: toExternalUrl(p.game.playUrl),
+          landingUrl: toExternalUrl(p.game.landingUrl),
+          downloadUrl: toExternalUrl(p.game.downloadUrl),
+        },
+      }),
+    };
   });
 }
 

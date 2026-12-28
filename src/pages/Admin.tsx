@@ -46,6 +46,8 @@ import TechStackPicker from '@/components/TechStackPicker';
 import { TestimonialsTab, CertificationsTab } from '@/components/admin/ContentSectionsTab';
 import { SiteCopyTab, AiChatTab } from '@/components/admin/SiteCopyTab';
 import { UrlInput } from '@/components/admin/UrlInput';
+import { GameFields } from '@/components/admin/GameFields';
+import { gameInfoFor } from '@/data/games';
 import { ProjectRankTab } from '@/components/admin/ProjectRankTab';
 import { BeyondCodeTab } from '@/components/admin/BeyondCodeTab';
 import { PricingTab } from '@/components/admin/PricingTab';
@@ -585,7 +587,10 @@ function ProjectFormDialog({
   const normalize = (p?: Project): Omit<Project, 'id'> => {
     if (!p) return emptyProject();
     const media = toProjectMedia(p);
-    return { ...p, media, visible: p.visible !== false };
+    // Start from the built-in game details, so saving never drops them. The key is
+    // left out for other projects: Firestore rejects undefined values.
+    const game = gameInfoFor(p);
+    return { ...p, media, visible: p.visible !== false, ...(game && { game }) };
   };
 
   const [form, setForm] = useState<Omit<Project, 'id'>>(normalize(project));
@@ -622,12 +627,17 @@ function ProjectFormDialog({
       : [...form.category, cat]);
   };
 
-  const linksValid = isValidLink(form.github) && isValidLink(form.demo);
+  const linksValid = [
+    form.github, form.demo, form.game?.playUrl, form.game?.landingUrl, form.game?.downloadUrl,
+  ].every(isValidLink);
 
   const save = useMutation({
     mutationFn: async () => {
       setSaving(true);
       const data = { ...form };
+      if (data.game) {
+        data.game = { ...data.game, howToPlay: data.game.howToPlay.map(s => s.trim()).filter(Boolean) };
+      }
       if (isEdit && project?.id) {
         await fb.updateProject(project.id, data);
       } else {
@@ -797,6 +807,11 @@ function ProjectFormDialog({
                 ))}
               </div>
             </div>
+
+            {/* ── Game details (/games) ── */}
+            <Separator className="bg-border/50" />
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Game</p>
+            <GameFields game={form.game} onChange={v => set('game', v)} />
 
             {/* ── 5. Images (gallery / slideshow) ── */}
             <Separator className="bg-border/50" />

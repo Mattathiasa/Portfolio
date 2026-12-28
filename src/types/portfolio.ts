@@ -36,6 +36,21 @@ export function toProjectMedia(
   return urls.map(url => ({ url, device: 'desktop' as ImageDevice, aspect: 'auto', fit: 'cover' as ImageFit }));
 }
 
+// Everything the /games pages show beyond the regular project fields. Links left
+// empty simply don't get a button.
+export interface GameInfo {
+  show: boolean;          // listed on /games?
+  about: string;          // what the game is, written for players
+  howToPlay: string[];    // one step per entry
+  players: string;        // e.g. "2 to 6 players"
+  platform: string;       // e.g. "Browser", "Android"
+  playUrl: string;        // empty = the project's live demo link
+  landingUrl: string;
+  downloadUrl: string;
+  downloadNote: string;   // e.g. "Android APK", or how to install from the browser
+  offline: boolean;       // broken or down for now: hides the play button
+}
+
 export interface Project {
   id?: string;
   title: string;
@@ -56,6 +71,7 @@ export interface Project {
   demo: string;
   demoNote?: string;      // e.g. "Guest demo: demo@example.com / demo123" or "demo on request"
   order: number;
+  game?: GameInfo;        // player-facing details for the /games pages (undefined = src/data/games.ts defaults)
   createdAt?: unknown;
   updatedAt?: unknown;
 }
@@ -99,6 +115,7 @@ export interface PortfolioContent {
   // Navigation / brand
   brandLabel?: string;
   navWork?: string;
+  navGames?: string;
   navAbout?: string;
   navExperience?: string;
   navStack?: string;
@@ -129,6 +146,10 @@ export interface PortfolioContent {
   beyondIndexLabel?: string;
   // Contact & form
   contactIndexLabel?: string;
+  // Games pages
+  gamesHeading?: string;
+  gamesSubtitle?: string;
+  gamesRatingLabel?: string;
   // Estimate page
   estimateHeading?: string;
   estimateSubtitle?: string;

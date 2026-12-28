@@ -123,9 +123,10 @@ const Saving = ({ pending }: { pending: boolean }) =>
 // ── Site copy tab ────────────────────────────────────────────────────────────
 
 const SITE_COPY_KEYS = [
-  'brandLabel', 'navWork', 'navAbout', 'navExperience', 'navStack', 'navContact', 'navResume', 'navHire',
+  'brandLabel', 'navWork', 'navGames', 'navAbout', 'navExperience', 'navStack', 'navContact', 'navResume', 'navHire',
   'heroHeadline', 'heroCtaPrimary', 'heroCtaSecondary', 'heroTimezone',
   'workHeading', 'workHardPartLabel', 'workLiveLabel', 'workSourceLabel', 'workMoreText',
+  'gamesHeading', 'gamesSubtitle', 'gamesRatingLabel',
   'aboutIndexLabel', 'aboutCta', 'experienceHeading', 'experienceIndexLabel', 'educationBadge',
   'skillsHeading', 'skillsIndexLabel',
   'contactIndexLabel', 'contactHeading', 'formHeading', 'formIntro', 'formName', 'formEmail',
@@ -157,6 +158,7 @@ export function SiteCopyTab() {
         fields={[
           { key: 'brandLabel', label: 'Brand label' },
           { key: 'navWork', label: 'Work' },
+          { key: 'navGames', label: 'Games' },
           { key: 'navAbout', label: 'About' },
           { key: 'navExperience', label: 'Experience' },
           { key: 'navStack', label: 'Stack' },
@@ -189,6 +191,17 @@ export function SiteCopyTab() {
           { key: 'workLiveLabel', label: 'Live link label' },
           { key: 'workSourceLabel', label: 'Source link label' },
           { key: 'workMoreText', label: 'Footer line', full: true },
+        ]}
+      />
+
+      <CopyCard
+        title="Games page"
+        form={form}
+        set={set}
+        fields={[
+          { key: 'gamesHeading', label: 'Heading' },
+          { key: 'gamesRatingLabel', label: 'Rating label' },
+          { key: 'gamesSubtitle', label: 'Subtitle', full: true },
         ]}
       />
 
